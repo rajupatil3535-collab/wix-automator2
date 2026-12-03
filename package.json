@@ -1,0 +1,23 @@
+{
+  "name": "wix-automator-portable",
+  "version": "5.5.0",
+  "private": true,
+  "description": "Wix Automator v5.5 — Invoices v4 + bulk Invoice Blast. Portable runtime (prebuilt native modules for Node v22 / ABI 127, committed in node_modules).",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node artifacts/api-server/dist/index.mjs",
+    "start:render": "bash start-render.sh",
+    "seed": "node scripts/seed-from-env.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "11.10.0",
+    "nodemailer": "^8.0.7",
+    "supports-color": "^11.0.0",
+    "sharp": "^0.35.2"
+  },
+  "comments": {
+    "render-build": "Do NOT run npm install on Render — the slim build removed better-sqlite3 C++ source, so a rebuild fails. The prebuilt .node binaries in node_modules work with Node v22 (see .nvmrc). Set Render Build Command to `true` (see render.yaml)."
+  }
+}
